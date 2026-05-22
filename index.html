@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JASTEB DANZ | STORE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- VARIABLE WARNA --- */
+        :root {
+            --bg-dark: #0a0a0a;
+            --bg-card: #111111;
+            --bg-card-hover: #1a1a1a;
+            --merah-neon: #ff0033;
+            --merah-glow: #ff1744;
+            --merah-kedap: #cc0000;
+            --text-putih: #ffffff;
+            --text-abu: #888888;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-putih);
+            min-height: 100vh;
+            background: 
+                radial-gradient(ellipse at top, #1a0000 0%, transparent 50%),
+                radial-gradient(ellipse at bottom right, #220000 0%, transparent 50%),
+                var(--bg-dark);
+        }
+
+        /* --- HEADER FUTURISTIK --- */
+        header {
+            text-align: center;
+            padding: 60px 20px 40px;
+            position: relative;
+        }
+
+        header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--merah-neon), transparent);
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 4rem;
+            font-weight: 900;
+            letter-spacing: 10px;
+            color: var(--text-putih);
+            text-shadow: 
+                0 0 10px var(--merah-neon),
+                0 0 20px var(--merah-neon),
+                0 0 40px var(--merah-neon);
+            animation: flicker 3s infinite;
+        }
+
+        @keyframes flicker {
+            0%, 100% { opacity: 1; }
+            92% { opacity: 1; }
+            93% { opacity: 0.8; }
+            94% { opacity: 1; }
+            96% { opacity: 0.9; }
+            97% { opacity: 1; }
+        }
+
+        .tagline {
+            color: var(--merah-neon);
+            font-size: 1.2rem;
+            letter-spacing: 5px;
+            margin-top: 15px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        /* --- AUTO ORDER BADGE --- */
+        .auto-order-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--merah-neon), var(--merah-kedap));
+            color: white;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-top: 20px;
+            animation: pulse 2s infinite;
+            box-shadow: 0 0 20px rgba(255, 0, 51, 0.5);
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 20px rgba(255, 0, 51, 0.5); }
+            50% { transform: scale(1.05); box-shadow: 0 0 30px rgba(255, 0, 51, 0.8); }
+        }
+
+        /* --- CONTAINER --- */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            margin-bottom: 40px;
+            color: var(--text-putih);
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title::before,
+        .section-title::after {
+            content: '//';
+            color: var(--merah-neon);
+            margin: 0 10px;
+        }
+
+        /* --- GRID PRODUK --- */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid #222;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--merah-neon), transparent);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: var(--merah-neon);
+            background: var(--bg-card-hover);
+            box-shadow: 
+                0 10px 30px rgba(255, 0, 51, 0.2),
+                0 0 20px rgba(255, 0, 51, 0.1);
+        }
+
+        .card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .product-name {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-putih);
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .product-price {
+            font-size: 1.4rem;
+            color: var(--merah-neon);
+            font-weight: 700;
+            margin-bottom: 25px;
+            padding: 10px 20px;
+            display: inline-block;
+            border: 1px solid var(--merah-neon);
+            border-radius: 5px;
+            background: rgba(255, 0, 51, 0.1);
+        }
+
+        /* --- AUTO ORDER BUTTON --- */
+        .btn-buy {
+            background: linear-gradient(135deg, var(--merah-kedap), var(--merah-neon));
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-buy::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .btn-buy:hover::before {
+            left: 100%;
+        }
+
+        .btn-buy:hover {
+            box-shadow: 0 0 30px rgba(255, 0, 51, 0.5);
+            transform: scale(1.02);
+        }
+
+        /* --- LOADING ANIMATION --- */
+        .btn-buy.processing {
+            pointer-events: none;
+        }
+
+        .btn-buy.processing::after {
+            content: 'PROCESSING...';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 0.8rem;
+        }
+
+        /* --- PEMBAYARAN --- */
+        .payment-section {
+            margin-top: 60px;
+            background: var(--bg-card);
+            border: 1px solid #222;
+            border-radius: 15px;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .payment-title {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--text-abu);
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+            letter-spacing: 3px;
+        }
+
+        .payment-methods {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .pay-method {
+            background: #1a1a1a;
+            border: 1px solid #333;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-weight: 700;
+            color: var(--text-putih);
+            font-size: 1.1rem;
+            transition: 0.3s;
+        }
+
+        .pay-method:hover {
+            border-color: var(--merah-neon);
+            color: var(--merah-neon);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 50px 20px;
+            margin-top: 60px;
+            border-top: 1px solid #1a1a1a;
+        }
+
+        .wa-contact {
+            display: inline-block;
+            background: var(--merah-neon);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-family: 'Orbitron', sans-serif;
+            transition: 0.3s;
+            box-shadow: 0 0 20px rgba(255, 0, 51, 0.3);
+        }
+
+        .wa-contact:hover {
+            background: white;
+            color: var(--merah-neon);
+            box-shadow: 0 0 30px rgba(255, 0, 51, 0.6);
+        }
+
+        .copyright {
+            color: #444;
+            margin-top: 30px;
+            font-size: 0.9rem;
+        }
+
+        /* --- RESPONSIF --- */
+        @media (max-width: 600px) {
+            h1 { font-size: 2.5rem; letter-spacing: 5px; }
+            .product-grid { grid-template-columns: 1fr; }
+            .payment-methods { flex-direction: column; align-items: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>JASTEB DANZ</h1>
+        <div class="tagline">Automated Order System</div>
+        <div class="auto-order-badge">⚡ AUTO ORDER TERAKTIF</div>
+    </header>
+
+    <div class="container">
+        <div class="section-title">LIST PRODUCT</div>
+
+        <div class="product-grid">
+            <!-- 1 -->
+            <div class="card">
+                <div class="product-name">1K 25 RESULT</div>
+                <div class="product-price">25 RESULT</div>
+                <button class="btn-buy" onclick="autoOrder(this, '1K 25 RESULT', '25 RESULT')">ORDER OTOMATIS</button>
+            </div>
+
+            <!-- 2 -->
+            <div class="card">
+                <div class="product-name">2K 35 RESULT</div>
+                <div class="product-price">35 RESULT</div>
+                <button class="btn-buy" onclick="autoOrder(this, '2K 35 RESULT', '35 RESULT')">ORDER OTOMATIS</button>
+            </div>
+
+            <!-- 3 -->
+            <div class="card">
+                <div class="product-name">3K 45 RESULT</div>
+                <div class="product-price">45 RESULT</div>
+                <button class="btn-buy" onclick="autoOrder(this, '3K 45 RESULT', '45 RESULT')">ORDER OTOMATIS</button>
+            </div>
+
+            <!-- 4 -->
+            <div class="card">
+                <div class="product-name">4K 55 RESULT</div>
+                <div class="product-price">55 RESULT</div>
+                <button class="btn-buy" onclick="autoOrder(this, '4K 55 RESULT', '55 RESULT')">ORDER OTOMATIS</button>
+            </div>
+
+            <!-- 5 -->
+            <div class="card">
+                <div class="product-name">5K 65 RESULT</div>
+                <div class="product-price">65 RESULT</div>
+                <button class="btn-buy" onclick="autoOrder(this, '5K 65 RESULT', '65 RESULT')">ORDER OTOMATIS</button>
+            </div>
+        </div>
+
+        <!-- PEMBAYARAN -->
+        <div class="payment-section">
+            <div class="payment-title">METODE PEMBAYARAN</div>
+            <div class="payment-methods">
+                <div class="pay-method">💙 DANA</div>
+                <div class="pay-method">🟢 GOPAY</div>
+                <div class="pay-method">🟣 SHOPAY</div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <a href="https://wa.me/6282162086944" class="wa-contact">📱 CHAT VIA WHATSAPP</a>
+        <div class="copyright">© 2024 JASTEB DANZ. All Rights Reserved.</div>
+    </footer>
+
+    <script>
+        const noWA = "6282162086944";
+
+        // FUNGSI ORDER OTOMATIS
+        function autoOrder(btnElement, product, price) {
+            // Efek loading
+            btnElement.classList.add('processing');
+            btnElement.innerHTML = '⚡ PROCESSING...';
+            
+            // Delay kecil untuk эффек визуальный
+            setTimeout(() => {
+                // Format pesan otomatis
+                const msg = `🛒 *PESAN OTOMATIS JASTEB DANZ*\n\n` +
+                           `📦 Produk: *${product}*\n` +
+                           `💰 Harga: ${price} RESULT\n\n` +
+                           `Mohon diproses dengan cepat!\n` +
+                           `Terima kasih.`;
+                
+                const encoded = encodeURIComponent(msg);
+                
+                // Redirect ke WhatsApp
+                window.open(`https://wa.me/${noWA}?text=${encoded}`, '_blank');
+                
+                // Reset tombol
+                setTimeout(() => {
+                    btnElement.classList.remove('processing');
+                    btnElement.innerHTML = 'ORDER OTOMATIS';
+                }, 2000);
+                
+            }, 800); // 800ms delay для эффекта
+        }
+    </script>
+
+</body>
+</html>
